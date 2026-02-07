@@ -5,9 +5,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DbHelper {
-    private final String url = "jdbc:postgresql://localhost:5432/dvdrental";
-    private final String user = "postgres";
-    private final String password = "2457"; // kendi şifrene göre
+    private final String url = System.getenv("DB_URL");
+    private final String user = System.getenv("DB_USER");
+    private final String password = System.getenv("DB_PASSWORD");
 
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
